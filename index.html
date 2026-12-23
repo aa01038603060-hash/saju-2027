@@ -79,6 +79,7 @@ body{
 .select-full{width:100%}
 .date-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .date-grid .select{padding-left:8px;padding-right:6px}
+.select option[value=""]{color:#9A917F}
 
 .seg{display:flex;gap:8px}
 .seg-item{position:relative;flex:1;min-width:0;cursor:pointer}
@@ -342,10 +343,10 @@ body{
         <fieldset class="field">
           <legend class="label">달력 기준</legend>
           <div class="seg" role="radiogroup" aria-label="달력 기준">
-            <label class="seg-item"><input type="radio" name="calendar" value="solar"><span>양력</span></label>
-            <label class="seg-item"><input type="radio" name="calendar" value="lunar" checked><span>음력</span></label>
+            <label class="seg-item"><input type="radio" name="calendar" value="solar" checked><span>양력</span></label>
+            <label class="seg-item"><input type="radio" name="calendar" value="lunar"><span>음력</span></label>
           </div>
-          <label class="check" id="leapWrap">
+          <label class="check" id="leapWrap" hidden>
             <input type="checkbox" id="fLeap">
             <span class="box" aria-hidden="true"></span>
             <span>윤달(閏달)입니다 <small id="leapHint"></small></span>
@@ -359,7 +360,7 @@ body{
             <select id="fMonth" class="select" aria-label="태어난 달"></select>
             <select id="fDay" class="select" aria-label="태어난 날"></select>
           </div>
-          <p id="convertHint" class="convert" aria-live="polite"></p>
+          <p id="convertHint" class="convert" aria-live="polite" hidden></p>
         </div>
 
         <div class="field">
@@ -372,7 +373,7 @@ body{
               <label class="seg-item"><input type="radio" name="ja" value="before"><span>자정 전<br>23:00~24:00</span></label>
             </div>
           </div>
-          <p class="hint">자시(23:00~01:00)는 일반 만세력 기준으로 23시부터 다음 날 일주로 계산해요. 시간을 모르시면 <b>시간 모름</b>을 그대로 두세요.</p>
+          <p class="hint">자시(23:00~01:00)는 일반 만세력 기준으로 23시부터 다음 날 일주로 계산해요. 시간을 모르시면 <b>시간 모름</b>을 선택하세요.</p>
         </div>
 
         <div class="field">
@@ -384,6 +385,8 @@ body{
           <div id="tzNotice" class="notice notice-warn" hidden></div>
           <p class="hint">1954.3.21~1961.8.10 출생자는 당시 한국 표준시(UTC+8:30, 동경 127.5°)를, 1948~1951·1955~1960·1987~1988년 여름 태생은 서머타임을 자동으로 반영해요.</p>
         </div>
+
+        <p id="startHint" class="hint start-hint">생년월일시를 입력하고 ‘2027년 정미년 풀이 보기’ 버튼을 눌러 주세요.</p>
 
         <p id="formError" class="error" role="alert" hidden></p>
 
@@ -1405,11 +1408,20 @@ var SAJU_DATA = {
     var name = (opts.name || '').trim();
     var gender = (opts.gender === '남' || opts.gender === '여') ? opts.gender : '';
 
+    if (isNaN(year)) {
+      return { ok: false, error: '태어난 해를 선택해 주세요.' };
+    }
     if (!(year >= 1920 && year <= 2026)) {
       return { ok: false, error: '출생 연도는 1920년부터 2026년까지 선택할 수 있습니다.' };
     }
-    if (!(month >= 1 && month <= 12)) {
+    if (isNaN(month) || !(month >= 1 && month <= 12)) {
       return { ok: false, error: '태어난 달을 선택해 주세요.' };
+    }
+    if (isNaN(day) || !(day >= 1)) {
+      return { ok: false, error: '태어난 날을 선택해 주세요.' };
+    }
+    if (opts.hour === '' || opts.hour === undefined) {
+      return { ok: false, error: '태어난 시간을 선택해 주세요. 시간을 모르시면 ‘시간 모름’을 선택하시면 됩니다.' };
     }
 
     var solar, lunar, inputLunar;
@@ -1707,7 +1719,8 @@ var SAJU_DATA = {
   var toastEl = $('toast');
   var toastTimer = null;
 
-  var DEFAULTS = { year: 1956, month: 2, day: 2, hour: 9 }; // 음력 1956-2-2 유시로 시작 (누구나 바꿔서 사용)
+  var HOUR_BLANK = '';      // 아직 시간을 고르지 않은 상태
+  var HOUR_UNKNOWN = 'unknown'; // 시간 모름(시주 없이 6글자로 풀이)
 
   /* ---------- 유틸 ---------- */
   function esc(s) {
@@ -1729,31 +1742,39 @@ var SAJU_DATA = {
   }
 
   /* ---------- 셀렉트 채우기 ---------- */
-  function fillSelect(sel, min, max, suffix, selected) {
-    var html = '';
+  function fillSelect(sel, min, max, suffix, selected, placeholder) {
+    var html = placeholder ? '<option value="">' + placeholder + '</option>' : '';
     for (var v = min; v <= max; v++) {
-      html += '<option value="' + v + '"' + (v === selected ? ' selected' : '') + '>' + v + suffix + '</option>';
+      html += '<option value="' + v + '">' + v + suffix + '</option>';
     }
     sel.innerHTML = html;
-    if (selected >= min && selected <= max) sel.value = String(selected);
+    if (selected && selected >= min && selected <= max) sel.value = String(selected);
+    else sel.value = '';
   }
 
   function initForm() {
-    fillSelect(fYear, 1920, 2026, '년', DEFAULTS.year);
-    fillSelect(fMonth, 1, 12, '월', DEFAULTS.month);
-    var h = '<option value="">시간 모름</option>';
+    // 모두 빈칸으로 시작한다 (개인 생년월일시 기본값 없음)
+    fillSelect(fYear, 1920, 2026, '년', null, '연도 선택');
+    fillSelect(fMonth, 1, 12, '월', null, '월 선택');
+    var h = '<option value="' + HOUR_BLANK + '">시간 선택</option>' +
+      '<option value="' + HOUR_UNKNOWN + '">시간 모름</option>';
     for (var i = 0; i < E.HOUR_INFO.length; i++) {
       var hi = E.HOUR_INFO[i];
       h += '<option value="' + hi.b + '">' + hi.name + ' (' + hi.range + ')</option>';
     }
     fHour.innerHTML = h;
-    fHour.value = String(DEFAULTS.hour);
-    refreshAll(true);
+    fHour.value = HOUR_BLANK;
+    refreshAll();
   }
 
   function rebuildDays(prefer) {
     var cal = getChecked('calendar') || 'solar';
     var y = parseInt(fYear.value, 10), m = parseInt(fMonth.value, 10);
+    if (!(y >= 1920 && y <= 2026) || !(m >= 1 && m <= 12)) {
+      fDay.innerHTML = '<option value="">일 선택</option>';
+      fDay.value = '';
+      return;
+    }
     var maxDay;
     if (cal === 'lunar') {
       var d = E.lunarMonthDays(y, m, fLeap.checked);
@@ -1761,18 +1782,22 @@ var SAJU_DATA = {
     } else {
       maxDay = E.daysInSolarMonth(y, m);
     }
-    var cur = prefer ? prefer : parseInt(fDay.value || '1', 10);
-    if (!(cur >= 1)) cur = 1;
-    if (cur > maxDay) cur = maxDay;
-    fillSelect(fDay, 1, maxDay, '일', cur);
+    var cur = prefer ? parseInt(prefer, 10) : parseInt(fDay.value || '', 10);
+    if (!(cur >= 1) || cur > maxDay) cur = null;
+    fillSelect(fDay, 1, maxDay, '일', cur, '일 선택');
   }
 
   function updateLeapUI() {
     var cal = getChecked('calendar') || 'solar';
     if (cal === 'lunar') {
       leapWrap.hidden = false;
-      var lp = E.leapMonthOf(parseInt(fYear.value, 10));
-      leapHint.textContent = lp > 0 ? ('· ' + fYear.value + '년 윤' + lp + '월 있음') : ('· ' + fYear.value + '년은 윤달 없음');
+      var ly = parseInt(fYear.value, 10);
+      if (!(ly >= 1920 && ly <= 2026)) {
+        leapHint.textContent = '';
+      } else {
+        var lp = E.leapMonthOf(ly);
+        leapHint.textContent = lp > 0 ? ('· ' + ly + '년 윤' + lp + '월 있음') : ('· ' + ly + '년은 윤달 없음');
+      }
     } else {
       leapWrap.hidden = true;
       fLeap.checked = false;
@@ -1789,6 +1814,12 @@ var SAJU_DATA = {
     var y = parseInt(fYear.value, 10), m = parseInt(fMonth.value, 10), d = parseInt(fDay.value, 10);
     var text = '', isError = false;
     var solarDate = null;
+    if (!(y >= 1920 && y <= 2026) || !(m >= 1 && m <= 12) || !(d >= 1)) {
+      convertHint.textContent = '';
+      convertHint.className = 'convert';
+      convertHint.hidden = true;
+      return null;
+    }
     if (cal === 'lunar') {
       var lp = E.leapMonthOf(y);
       if (fLeap.checked && lp !== m) {
@@ -1816,6 +1847,7 @@ var SAJU_DATA = {
     }
     convertHint.textContent = text;
     convertHint.className = 'convert' + (isError ? ' is-error' : '');
+    convertHint.hidden = !text;
     return solarDate;
   }
 
@@ -1838,9 +1870,14 @@ var SAJU_DATA = {
     else { tzNotice.hidden = true; }
   }
 
-  function refreshAll(initial) {
+  function clearFormError() {
+    if (!formError.hidden) formError.hidden = true;
+  }
+
+  function refreshAll() {
+    clearFormError();
     updateLeapUI();
-    rebuildDays(initial ? DEFAULTS.day : null);
+    rebuildDays(null);
     updateJaUI();
     var sd = updateConvertHint();
     updateTzNotice(sd);
@@ -2048,7 +2085,7 @@ var SAJU_DATA = {
       month: parseInt(fMonth.value, 10),
       day: parseInt(fDay.value, 10),
       isLeap: cal === 'lunar' && fLeap.checked,
-      hour: fHour.value === '' ? null : parseInt(fHour.value, 10),
+      hour: fHour.value === HOUR_BLANK ? '' : (fHour.value === HOUR_UNKNOWN ? null : parseInt(fHour.value, 10)),
       jaBefore: getChecked('ja') === 'before',
       tzMode: fTz.value
     };
@@ -2072,15 +2109,15 @@ var SAJU_DATA = {
   });
 
   /* ---------- 입력 변경 반응 ---------- */
-  fYear.addEventListener('change', function () { refreshAll(false); });
-  fMonth.addEventListener('change', function () { refreshAll(false); });
-  fDay.addEventListener('change', function () { updateTzNotice(updateConvertHint()); });
-  fLeap.addEventListener('change', function () { refreshAll(false); });
-  fHour.addEventListener('change', function () { updateJaUI(); });
-  fTz.addEventListener('change', function () { updateTzNotice(updateConvertHint()); });
+  fYear.addEventListener('change', function () { refreshAll(); });
+  fMonth.addEventListener('change', function () { refreshAll(); });
+  fDay.addEventListener('change', function () { clearFormError(); updateTzNotice(updateConvertHint()); });
+  fLeap.addEventListener('change', function () { refreshAll(); });
+  fHour.addEventListener('change', function () { clearFormError(); updateJaUI(); });
+  fTz.addEventListener('change', function () { clearFormError(); updateTzNotice(updateConvertHint()); });
   var calRadios = document.querySelectorAll('input[name="calendar"]');
   for (var i = 0; i < calRadios.length; i++) {
-    calRadios[i].addEventListener('change', function () { refreshAll(false); });
+    calRadios[i].addEventListener('change', function () { refreshAll(); });
   }
 
   initForm();
