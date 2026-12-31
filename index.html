@@ -4,42 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FAF7F2">
-<meta name="description" content="2027년 정미년 사주 풀이. 생년월일시를 넣으면 사주 원국·오행 분포·2027 정미년 운세를 기기 안에서 바로 풀어 드립니다.">
+<meta name="theme-color" content="#7A2326">
+<meta name="description" content="송구영신 · 2027 정미년 새해 무료 사주 풀이. 생년월일시를 넣으면 사주 원국·오행 분포·2027 정미년 운세를 기기 안에서 바로 풀어 드립니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2027 정미년 사주 풀이">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2027년 정미년 무료 사주풀이">
-<meta property="og:description" content="생년월일시만 넣으면 2027 정미년 사주 원국·오행·운세를 무료로 바로 볼 수 있어요. 설치 없이 주소만 누르면 됩니다.">
+<meta property="og:title" content="송구영신 · 2027년 정미년 새해 무료 사주풀이">
+<meta property="og:description" content="한 해 수고 많으셨습니다. 새해 복 많이 받으세요! 생년월일시만 넣으면 2027 정미년 무료 사주풀이를 바로 보실 수 있어요.">
 <meta property="og:url" content="https://aa01038603060-hash.github.io/saju-2027/">
-<title>2027 정미년 사주 풀이 · 만세력</title>
+<title>송구영신 · 2027년 정미년 새해 무료 사주풀이</title>
 <style>
 :root{
-  --bg:#FAF7F2;
-  --paper:#FFFDF9;
-  --paper-2:#F5EFE4;
-  --ink:#1F1D1A;
-  --ink-2:#453F36;
-  --muted:#6B6355;
-  --line:#E6DCCB;
-  --line-2:#D6C8B2;
-  --accent:#2F5D50;
-  --accent-deep:#21443A;
-  --accent-soft:#E9F1ED;
-  --gold:#A97A18;
-  --gold-ink:#7A5810;
-  --red:#B5402A;
-  --red-soft:#FBEAE6;
+  --bg:#F7EFDF;
+  --paper:#FFFCF3;
+  --paper-2:#F4E9D3;
+  --ink:#231A16;
+  --ink-2:#4A372E;
+  --muted:#6E5A49;
+  --line:#E5D5B7;
+  --line-2:#D2BC92;
+  --accent:#7A2326;
+  --accent-deep:#5C171A;
+  --accent-soft:#F8E8E1;
+  --gold:#B88A2E;
+  --gold-ink:#73510D;
+  --gold-soft:#F3DFAA;
+  --red:#A3262A;
+  --red-soft:#FBEAE3;
   --mok:#2E7D5B; --hwa:#C84B31; --to:#B8860B; --geum:#6B7280; --su:#2563EB;
   --radius:18px;
-  --shadow:0 1px 2px rgba(60,45,20,.05), 0 8px 24px rgba(60,45,20,.06);
+  --shadow:0 1px 2px rgba(92,23,26,.05), 0 10px 26px rgba(92,23,26,.07);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;
   background:
-    radial-gradient(1100px 460px at 50% -120px, #FFF8EB 0, rgba(255,248,235,0) 72%),
+    repeating-linear-gradient(0deg, rgba(184,138,46,.03) 0 1px, rgba(184,138,46,0) 1px 5px),
+    radial-gradient(900px 420px at 50% -140px, #FBEFD2 0, rgba(251,239,210,0) 70%),
+    radial-gradient(560px 340px at 100% 6%, rgba(243,223,170,.35) 0, rgba(243,223,170,0) 70%),
     var(--bg);
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
@@ -47,21 +50,54 @@ body{
   line-height:1.7;
   letter-spacing:-0.01em;
   overflow-x:hidden;
+  overflow-wrap:anywhere;
   -webkit-tap-highlight-color:transparent;
 }
 .wrap{max-width:520px;margin:0 auto;padding:18px 16px 36px}
 .hanja{font-family:"AppleMyungjo","Apple SD Gothic Neo","Nanum Myeongjo","Batang","Noto Serif KR",serif}
 
-/* ---------- 상단 ---------- */
-.hero{padding:10px 4px 18px;text-align:center}
-.hero-kicker{
-  display:inline-block;margin:0 0 10px;padding:4px 13px;border-radius:999px;
-  border:1px solid #E7C3B5;background:#FCF2EE;color:#93321F;
-  font-size:13px;font-weight:700;letter-spacing:.06em;
+/* ---------- 상단 (송구영신·새해 히어로 · 순수 CSS 금빛 반짝이와 전통 이중선) ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:2px 0 18px;padding:26px 16px 24px;text-align:center;border-radius:20px;
+  background:
+    radial-gradient(120% 95% at 50% 0%, #FFF9E8 0%, rgba(255,249,232,0) 62%),
+    linear-gradient(180deg,#FAF0D8 0%,#F5E4C2 100%);
+  border:1.5px solid #C39A47;
+  box-shadow:0 10px 26px rgba(92,23,26,.12), inset 0 0 0 4px #FAF0D8, inset 0 0 0 5px rgba(184,138,46,.6);
 }
-.hero h1{margin:0 0 10px;font-size:26px;line-height:1.34;font-weight:800;letter-spacing:-0.025em}
-.hero-sub{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.6}
-.hero-rule{width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--gold));margin:14px auto 0;opacity:.8}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 9% 16%, rgba(243,223,170,.95) 0 1.6px, rgba(243,223,170,0) 4px),
+    radial-gradient(circle at 18% 68%, rgba(243,223,170,.8) 0 1.2px, rgba(243,223,170,0) 3.4px),
+    radial-gradient(circle at 29% 12%, rgba(255,246,214,.9) 0 2px, rgba(243,223,170,0) 4.6px),
+    radial-gradient(circle at 41% 82%, rgba(243,223,170,.75) 0 1.3px, rgba(243,223,170,0) 3.6px),
+    radial-gradient(circle at 58% 8%, rgba(243,223,170,.85) 0 1.5px, rgba(243,223,170,0) 4px),
+    radial-gradient(circle at 71% 76%, rgba(255,246,214,.85) 0 1.8px, rgba(243,223,170,0) 4.4px),
+    radial-gradient(circle at 84% 18%, rgba(243,223,170,.95) 0 2.1px, rgba(243,223,170,0) 5px),
+    radial-gradient(circle at 93% 58%, rgba(243,223,170,.8) 0 1.4px, rgba(243,223,170,0) 3.8px);
+  animation:heroTwinkle 4.8s ease-in-out infinite alternate;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 78%, rgba(243,223,170,.6) 0 14px, rgba(243,223,170,0) 40px),
+    radial-gradient(circle at 88% 34%, rgba(243,223,170,.55) 0 20px, rgba(243,223,170,0) 56px),
+    radial-gradient(circle at 66% 96%, rgba(184,138,46,.16) 0 26px, rgba(184,138,46,0) 62px),
+    radial-gradient(circle at 30% 42%, rgba(255,246,214,.5) 0 8px, rgba(255,246,214,0) 26px);
+}
+@keyframes heroTwinkle{from{opacity:.55}to{opacity:1}}
+.hero-kicker{
+  display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;
+  border:1px solid var(--gold);background:linear-gradient(180deg,#8A2B2E 0%,#6E1F22 100%);
+  color:#FCEFD2;font-size:13px;font-weight:800;letter-spacing:.07em;
+  box-shadow:0 2px 8px rgba(92,23,26,.2);
+}
+.hero-today{margin:0 0 6px;font-size:13px;font-weight:700;color:#795610;letter-spacing:.01em}
+.hero h1{margin:0 0 10px;font-size:26px;line-height:1.34;font-weight:800;letter-spacing:-0.03em;color:#4A1417}
+.hero-sub{margin:0;font-size:14.5px;color:#58402F;line-height:1.62}
+.hero-rule{width:52px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),#F3DFAA,var(--gold));margin:14px auto 0;opacity:.95}
 
 /* ---------- 카드 ---------- */
 .card{
@@ -81,7 +117,7 @@ body{
   line-height:1.4;
 }
 .input::placeholder{color:#9A917F}
-.input:focus,.select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,80,.16)}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(122,35,38,.18)}
 .select-full{width:100%}
 .date-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .date-grid .select{padding-left:8px;padding-right:6px}
@@ -100,7 +136,7 @@ body{
   border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);
   box-shadow:inset 0 0 0 1px var(--accent);
 }
-.seg-item input:focus-visible + span{outline:3px solid rgba(47,93,80,.35);outline-offset:2px}
+.seg-item input:focus-visible + span{outline:3px solid rgba(122,35,38,.35);outline-offset:2px}
 .seg-small span{font-size:14px;min-height:46px}
 
 .check{
@@ -117,7 +153,7 @@ body{
   content:"";width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;
   transform:rotate(45deg) translate(-1px,-1px);
 }
-.check input:focus-visible + .box{outline:3px solid rgba(47,93,80,.35);outline-offset:2px}
+.check input:focus-visible + .box{outline:3px solid rgba(122,35,38,.35);outline-offset:2px}
 .check small{font-weight:500;color:var(--muted);font-size:12.5px}
 
 .hint{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
@@ -130,7 +166,7 @@ body{
   margin:10px 0 0;padding:11px 13px;border-radius:12px;border:1px solid;
   font-size:14px;line-height:1.62;
 }
-.notice-info{background:#F1F5F3;border-color:#CBDCD4;color:#29473D}
+.notice-info{background:#FBEFEA;border-color:#E7C6B8;color:#6B2A1E}
 .notice-warn{background:#FBF3E2;border-color:#E8D3A2;color:#644A0B}
 .notice strong{display:block;font-size:14.5px;margin-bottom:2px;font-weight:800}
 
@@ -149,12 +185,13 @@ body{
   transition:transform .08s ease, background .15s ease, box-shadow .15s ease;
 }
 .btn:active{transform:translateY(1px)}
-.btn:focus-visible{outline:3px solid rgba(47,93,80,.4);outline-offset:2px}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 5px 16px rgba(47,93,80,.24)}
-.btn-primary:hover{background:#275045}
+.btn:focus-visible{outline:3px solid rgba(122,35,38,.4);outline-offset:2px}
+.btn-primary{background:linear-gradient(180deg,#862A2D 0%,#6E1E21 100%);color:#fff;box-shadow:0 5px 16px rgba(92,23,26,.26)}
+.btn-primary:hover{background:linear-gradient(180deg,#7A2427 0%,#611A1D 100%)}
 .btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
-.btn-ghost:hover{background:#FBF8F2}
+.btn-ghost:hover{background:#FAF3E4}
 .btn-big{font-size:17px;min-height:54px}
+.btn-sm{min-height:44px;padding:8px 12px;font-size:14.5px;border-radius:11px}
 .actions{display:grid;gap:10px;margin:2px 0 10px}
 
 /* ---------- 결과 공통 ---------- */
@@ -168,7 +205,7 @@ body{
   background:none;border:0;padding:8px 6px;min-height:44px;font-family:inherit;
   font-size:14px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;
 }
-.res-title{margin:0 0 6px;font-size:22px;line-height:1.35;font-weight:800;letter-spacing:-0.02em}
+.res-title{margin:0 0 6px;font-size:22px;line-height:1.35;font-weight:800;letter-spacing:-0.02em;color:#4A1417}
 .res-birth{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
 .res-notes{margin-top:4px}
 
@@ -187,7 +224,7 @@ body{
 .chart{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .pillar{
   display:flex;flex-direction:column;gap:6px;text-align:center;
-  background:#FBF7EF;border:1.5px solid var(--line);border-radius:14px;padding:8px 4px 9px;min-width:0;
+  background:#FCF6E9;border:1.5px solid var(--line);border-radius:14px;padding:8px 4px 9px;min-width:0;
 }
 .pillar.is-day{border-color:#D9B463;background:#FFF9EA;box-shadow:inset 0 0 0 1px #E8CE92}
 .pillar.is-missing{background:#F7F3EB;border-style:dashed}
@@ -211,11 +248,11 @@ body{
 
 /* ---------- 오행 막대 ---------- */
 .bars{margin:2px 0 12px}
-.bar-row{display:grid;grid-template-columns:58px 1fr 82px;gap:8px;align-items:center;margin:0 0 10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr) minmax(0,max-content);gap:8px;align-items:center;margin:0 0 10px}
 .bar-row:last-child{margin-bottom:0}
 .bar-name{font-size:14.5px;font-weight:800;white-space:nowrap}
 .bar-name small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
-.bar-track{height:16px;border-radius:999px;background:#F0EADF;overflow:hidden}
+.bar-track{height:16px;border-radius:999px;background:#EFE3CD;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;transition:width .5s ease}
 .bar-fill.b-목{background:var(--mok)}
 .bar-fill.b-화{background:var(--hwa)}
@@ -231,10 +268,10 @@ body{
 .pers-sub{font-size:13.5px;font-weight:700;color:var(--gold-ink);background:#F8EFDA;padding:2px 9px;border-radius:999px}
 
 /* ---------- 2027 세운 ---------- */
-.seun-badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+.seun-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
 .sb{
-  display:flex;align-items:center;gap:10px;background:#FBF7EF;border:1.5px solid var(--line);
-  border-radius:13px;padding:9px 11px;min-width:0;
+  display:flex;align-items:center;gap:10px;background:#FCF6E9;border:1.5px solid var(--line);
+  border-radius:13px;padding:9px 11px;flex:1 1 150px;min-width:0;
 }
 .sb .han{font-size:31px;font-weight:700;line-height:1;flex:none}
 .sb .col{display:flex;flex-direction:column;line-height:1.3;min-width:0}
@@ -243,11 +280,11 @@ body{
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}
 .chip{
   font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:999px;
-  border:1px solid var(--line-2);background:#F7F2E8;color:var(--ink-2);white-space:nowrap;
+  border:1px solid var(--line-2);background:#F6EDDC;color:var(--ink-2);white-space:nowrap;
 }
-.chip-good{background:var(--accent-soft);border-color:#BBD3C8;color:var(--accent-deep)}
-.chip-warn{background:#FBF0E2;border-color:#E6CBA0;color:#64490D}
-.chip-flag{background:#F9E7E2;border-color:#E3B9AD;color:#8A2D1B}
+.chip-good{background:#F7E8E1;border-color:#DCAFA4;color:#6B1D20}
+.chip-warn{background:#FBF0DC;border-color:#E6CBA0;color:#64490D}
+.chip-flag{background:#7A2326;border-color:#5C171A;color:#FFF0DA}
 
 .block{border-top:1px dashed var(--line);padding:15px 0 3px;margin-top:3px}
 .block h4{margin:0 0 7px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-0.015em}
@@ -268,7 +305,7 @@ body{
   background:var(--paper-2);color:var(--accent-deep);
 }
 
-.months{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:0 12px;background:#FCF9F3}
+.months{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:0 12px;background:#FDF9EF}
 .months summary{
   cursor:pointer;padding:11px 2px;min-height:46px;display:flex;align-items:center;
   font-size:15px;font-weight:800;color:var(--ink);list-style:none;
@@ -294,8 +331,8 @@ body{
 /* ---------- 공유하기 ---------- */
 .share-card{
   text-align:center;padding:20px 16px 18px;
-  background:linear-gradient(180deg,var(--paper) 0%,#FFF9E8 100%);
-  border-color:#E9D8A8;
+  background:linear-gradient(180deg,var(--paper) 0%,#FBF1DA 100%);
+  border-color:#E0C98F;
 }
 .share-title{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-0.015em}
 .share-sub{margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
@@ -306,7 +343,7 @@ body{
 .btn-kakao:focus-visible{outline-color:rgba(122,88,16,.55)}
 .share-msg{
   margin:12px 0 0;padding:10px 12px;border-radius:12px;
-  border:1px solid #BBD3C8;background:var(--accent-soft);color:var(--accent-deep);
+  border:1px solid #D9B3A6;background:var(--accent-soft);color:var(--accent-deep);
   font-size:14px;font-weight:700;line-height:1.5;word-break:keep-all;
 }
 .share-msg.is-error{background:var(--red-soft);border-color:#E7BFB4;color:#8E2E1B}
@@ -314,8 +351,8 @@ body{
 /* ---------- 복채·응원하기 ---------- */
 .tip-card{
   text-align:center;padding:20px 16px 16px;
-  background:linear-gradient(180deg,var(--paper) 0%,#F7F0E2 100%);
-  border-color:#E3D5BC;
+  background:linear-gradient(180deg,var(--paper) 0%,#F9F0DC 100%);
+  border-color:#E0CDA4;
 }
 .tip-title{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-0.015em}
 .tip-sub{margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
@@ -330,6 +367,57 @@ body{
 .btn-tip:active{background:#E6C15A}
 .btn-tip:focus-visible{outline-color:rgba(122,88,16,.55)}
 .tip-note{margin:12px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+
+/* ---------- 연말연시 덕담·문자 문구 접이식 ---------- */
+.greet-more{
+  margin:14px 0 0;text-align:left;border:1px solid #E0C98F;border-radius:14px;
+  background:#FCF6E6;overflow:hidden;
+}
+.greet-more summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+  min-height:48px;padding:11px 13px;font-size:15px;font-weight:800;color:#5C171A;line-height:1.45;
+}
+.greet-more summary::-webkit-details-marker{display:none}
+.greet-more summary::after{content:"＋";margin-left:auto;font-size:18px;font-weight:700;color:#7A2326;flex:none}
+.greet-more[open] summary::after{content:"－"}
+.greet-list{padding:0 12px 12px;display:grid;gap:10px}
+.greet-item{padding:12px 12px 11px;border-radius:12px;background:#FFFDF7;border:1px solid #E8D8B6}
+.greet-label{margin:0 0 6px;font-size:13.5px;font-weight:800;color:#73510D;letter-spacing:.02em}
+.greet-text{margin:0 0 10px;font-size:15px;line-height:1.7;color:#33241E;word-break:keep-all}
+.greet-copy{width:100%}
+
+/* ---------- 결과: 송구영신 한 줄 덕담 (딥버건디 + 샴페인 골드) ---------- */
+.blessing-card{
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  padding:22px 16px 20px;margin:0 0 16px;
+  background:linear-gradient(160deg,#7A2326 0%,#5C171A 100%);
+  border:1.5px solid #C9A45A;border-radius:var(--radius);
+  box-shadow:0 10px 26px rgba(92,23,26,.24);
+  color:#FCEFD2;
+}
+.blessing-card::before{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(243,223,170,.45);
+  border-radius:12px;pointer-events:none;z-index:-1;
+}
+.blessing-card::after{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(243,223,170,.4) 0 10px, rgba(243,223,170,0) 34px),
+    radial-gradient(circle at 88% 82%, rgba(243,223,170,.38) 0 16px, rgba(243,223,170,0) 46px),
+    radial-gradient(circle at 78% 12%, rgba(243,223,170,.5) 0 1.6px, rgba(243,223,170,0) 4px),
+    radial-gradient(circle at 20% 86%, rgba(243,223,170,.5) 0 1.4px, rgba(243,223,170,0) 3.6px);
+}
+.blessing-eyebrow{
+  display:inline-block;margin:0 0 8px;padding:2px 12px;border-radius:999px;
+  border:1px solid rgba(243,223,170,.65);background:rgba(243,223,170,.12);
+  color:#F3DFAA;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+}
+.blessing-title{margin:0 0 12px;font-size:19px;font-weight:800;color:#FFF6DF;letter-spacing:-0.01em}
+.blessing-title small{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#E9C981;letter-spacing:.14em}
+.blessing-line{margin:0 0 10px;font-size:17px;line-height:1.72;font-weight:700;color:#FFF8E6;word-break:keep-all}
+.blessing-rule{width:46px;height:2px;margin:12px auto;border-radius:2px;background:linear-gradient(90deg,rgba(243,223,170,.2),#F3DFAA,rgba(243,223,170,.2))}
+.blessing-sub{margin:0 0 12px;font-size:14.5px;line-height:1.7;color:#F3E2C2;word-break:keep-all}
+.blessing-sign{margin:0;font-size:13px;color:#E4C88A;font-weight:700;letter-spacing:.02em;word-break:keep-all}
 
 /* ---------- 토스트 ---------- */
 .toast{
@@ -348,21 +436,22 @@ body{
   .card{padding:17px 13px}
   .hero h1{font-size:23px}
   .sl .han{font-size:26px}
-  .bar-row{grid-template-columns:52px 1fr 72px}
+  .bar-row{grid-template-columns:minmax(0,max-content) minmax(0,1fr) minmax(0,max-content)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none !important}
+  *,*::before,*::after{transition:none !important;animation:none !important}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="hero">
-    <p class="hero-kicker">2027 丁未 · 정미년 만세력</p>
-    <h1>2027년, 내 사주로<br>한 해의 흐름 읽기</h1>
-    <p class="hero-sub">생년월일시를 넣으면 사주 원국과 오행,<br>2027 정미년 운세를 기기 안에서 바로 풀어 드려요.</p>
+  <header class="hero" id="hero">
+    <p class="hero-kicker" id="heroKicker">送舊迎新 · 2027 丁未年</p>
+    <p class="hero-today" id="heroToday" hidden></p>
+    <h1 id="heroTitle">한 해 수고 많으셨습니다<br>2027 새해 복 많이 받으세요</h1>
+    <p class="hero-sub" id="heroSub">생년월일시만 넣으면 2027 정미년(붉은 양의 해)<br>무료 사주풀이를 바로 보여 드려요.</p>
     <div class="hero-rule" aria-hidden="true"></div>
   </header>
 
@@ -449,13 +538,33 @@ body{
 
   <!-- ══════════ 공유하기 (입력·결과 화면 모두에서 항상 보임, 하단 고정 아님) ══════════ -->
   <section id="shareCard" class="card share-card" aria-labelledby="shareTitle">
-    <h2 id="shareTitle" class="share-title">가족·지인에게 공유하기</h2>
+    <h2 id="shareTitle" class="share-title">소중한 분께 새해 인사와 함께 보내기</h2>
     <p class="share-sub">설치 없이 주소만 누르면 무료로 볼 수 있어요</p>
     <div class="share-actions">
-      <button type="button" class="btn btn-kakao btn-big" id="shareBtn">💬 카톡·문자로 공유하기</button>
+      <button type="button" class="btn btn-kakao btn-big" id="shareBtn">💬 새해 인사 + 사주 보내기</button>
       <button type="button" class="btn btn-ghost btn-big" id="copyUrlBtn">🔗 주소 복사하기</button>
     </div>
     <p id="shareMsg" class="share-msg" role="status" aria-live="polite" hidden></p>
+    <details class="greet-more" id="greetMore">
+      <summary>연말연시 덕담·문자 문구 3가지 보기</summary>
+      <div class="greet-list">
+        <div class="greet-item">
+          <p class="greet-label">① 정중한 인사</p>
+          <p class="greet-text">한 해 동안 베풀어 주신 마음 깊이 감사드립니다. 새해에는 건강과 평안이 늘 함께하시길 바랍니다.</p>
+          <button type="button" class="btn btn-ghost btn-sm greet-copy">📋 이 문구 + 주소 복사</button>
+        </div>
+        <div class="greet-item">
+          <p class="greet-label">② 가족·지인용</p>
+          <p class="greet-text">올 한 해 정말 수고 많으셨어요. 새해에는 하는 일마다 복 받으시고, 늘 건강하시길 바랍니다.</p>
+          <button type="button" class="btn btn-ghost btn-sm greet-copy">📋 이 문구 + 주소 복사</button>
+        </div>
+        <div class="greet-item">
+          <p class="greet-label">③ 단톡방용</p>
+          <p class="greet-text">한 해 수고 많으셨습니다! 2027 정미년, 모두 새해 복 많이 받으세요 🐑 새해 운세도 무료로 가볍게 보고 가세요.</p>
+          <button type="button" class="btn btn-ghost btn-sm greet-copy">📋 이 문구 + 주소 복사</button>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- ══════════ 복채·응원하기 (카카오페이 송금 QR 링크만 사용, 계좌·전화번호·실명 비노출) ══════════ -->
@@ -1989,6 +2098,74 @@ var SAJU_DATA = {
     return String(text).split('\n').map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
   }
 
+  /* ---------- 연말연시 시즌 인사 배너 (한국시간 KST 기준 자동 전환) ---------- */
+  function kstToday(now) {
+    var d = new Date((now ? now.getTime() : Date.now()) + 9 * 60 * 60 * 1000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+  }
+  function seasonOf(p) {
+    var n = p.y * 10000 + p.m * 100 + p.d;
+    if (n >= 20261220 && n <= 20261231) return 'yearend';
+    if (n >= 20270101 && n <= 20270210) return 'newyear';
+    return 'general';
+  }
+  function applySeasonGreeting(now) {
+    var p = kstToday(now);
+    var key = seasonOf(p);
+    var kicker = $('heroKicker'), title = $('heroTitle'), sub = $('heroSub'), today = $('heroToday');
+    if (!kicker || !title || !sub) return key;
+    var todayText = '';
+    if (key === 'yearend') {
+      kicker.textContent = '送舊迎新 · 2026 → 2027';
+      title.innerHTML = '한 해 수고 많으셨습니다<br>2027 새해 복 많이 받으세요';
+      sub.innerHTML = '생년월일시만 넣으면 2027 정미년(붉은 양의 해)<br>무료 사주풀이를 바로 보여 드려요.';
+      if (p.y === 2026 && p.m === 12 && p.d === 31) todayText = '오늘, 2026년의 마지막 날';
+    } else if (key === 'newyear') {
+      kicker.textContent = '謹賀新年 · 2027 丁未年';
+      title.innerHTML = '새해 복 많이 받으세요!<br>2027년 정미년 무료 사주풀이';
+      sub.innerHTML = '붉은 양의 해, 건강과 평안이 가득하시길 바라며<br>올해 흐름을 가볍게 풀어 드려요.';
+      if (p.m === 1 && p.d === 1) todayText = '오늘, 2027년 새해 첫날';
+      else if (p.m === 2 && p.d === 4) todayText = '오늘, 입춘(立春) · 정미년의 첫 절기';
+      else if (p.m === 2 && p.d === 7) todayText = '오늘, 설날 · 복 많이 받으세요';
+    } else {
+      kicker.textContent = '2027 丁未 · 정미년 만세력';
+      title.innerHTML = '2027년, 내 사주로<br>한 해의 흐름 읽기';
+      sub.innerHTML = '생년월일시를 넣으면 사주 원국과 오행,<br>2027 정미년 운세를 기기 안에서 바로 풀어 드려요.';
+    }
+    if (today) {
+      today.textContent = todayText;
+      today.hidden = !todayText;
+    }
+    return key;
+  }
+
+  /* ---------- 송구영신 한 줄 덕담 (세운 천간 십성에 맞춘 새해 인사) ---------- */
+  var BLESSING_BY_TENGOD = {
+    '비견': '나답게 서는 한 해, 곁의 인연과 힘을 나누면 복이 두 배로 돌아옵니다.',
+    '겁재': '나누는 만큼 커지는 한 해, 몸과 마음 건강하게 복을 함께 나누시길 바랍니다.',
+    '식신': '재주와 여유가 피어나는 한 해, 웃고 먹는 복이 가득하시길 바랍니다.',
+    '상관': '재주와 말솜씨가 빛나는 한 해, 건강과 평안을 마음껏 누리시길 바랍니다.',
+    '편재': '기회와 인연이 넓게 오는 한 해, 건강과 평안이 늘 함께하시길 바랍니다.',
+    '정재': '성실히 챙긴 복이 차곡차곡 쌓이는 한 해, 가정에 웃음과 평안이 가득하시길 바랍니다.',
+    '편관': '책임이 한 뼘 자라는 한 해, 한 해 내내 건강하고 마음 놓이시길 바랍니다.',
+    '정관': '바르게 자리 잡는 한 해, 인정과 신뢰가 든든한 복으로 돌아오시길 바랍니다.',
+    '편인': '생각이 깊어지는 한 해, 배움의 지혜로 몸과 마음이 평안하시길 바랍니다.',
+    '정인': '채워 주는 은덕이 따르는 한 해, 어른의 지혜로 건강과 평안을 누리시길 바랍니다.'
+  };
+  function buildBlessing(res) {
+    var s = res.seun;
+    var dtg = s.stemTenGod, btg = s.branchTenGod;
+    var main = BLESSING_BY_TENGOD[dtg] || '건강과 평안, 크고 작은 복이 늘 곁에 머물기를 바랍니다.';
+    var who = res.name ? res.name + ' 님, ' : '';
+    return {
+      eyebrow: '送舊迎新 · 2027 丁未年',
+      line: who + main,
+      sub: '한 해 동안 수고 많으셨습니다. 붉은 양의 해, 丁 ' + dtg + ' · 未 ' + btg + '의 기운과 함께 건강과 평안, 복이 가득하시길 바랍니다.',
+      sign: '— 2027 정미년 새해를 여는 한 줄 덕담',
+      copyLine: '🎊 송구영신 · 새해 복 많이 받으세요! ' + (res.name ? res.name + ' 님, ' : '') + '2027 정미년 건강과 평안이 가득하시길 바랍니다.'
+    };
+  }
+
   function renderResult(res) {
     var p = res.pillars;
     var fe = res.fiveElements;
@@ -2082,6 +2259,17 @@ var SAJU_DATA = {
     h += '<p class="sec-note">세운은 입춘(2027년 2월 4일 10:46 KST)부터 다음 입춘 전까지 적용됩니다. 월별 구간도 절입 시각 기준입니다.</p>';
     h += '</section>';
 
+    // 송구영신 한 줄 덕담 (4번 세운 카드 바로 아래)
+    var bl = buildBlessing(res);
+    h += '<section class="blessing-card" id="blessingCard" aria-labelledby="blessingTitle">';
+    h += '<p class="blessing-eyebrow">' + esc(bl.eyebrow) + '</p>';
+    h += '<h3 class="blessing-title" id="blessingTitle">송구영신 한 줄 덕담<small>送舊迎新 德談</small></h3>';
+    h += '<p class="blessing-line">' + esc(bl.line) + '</p>';
+    h += '<div class="blessing-rule" aria-hidden="true"></div>';
+    h += '<p class="blessing-sub">' + esc(bl.sub) + '</p>';
+    h += '<p class="blessing-sign">' + esc(bl.sign) + '</p>';
+    h += '</section>';
+
     // 버튼
     h += '<div class="actions">';
     h += '<button type="button" class="btn btn-primary btn-big" id="copyBtn">결과 복사하기</button>';
@@ -2090,9 +2278,11 @@ var SAJU_DATA = {
 
     resultEl.innerHTML = h;
 
+    // 결과 복사: 맨 위에 짧은 새해 인사 1줄 + 기존 계산 결과 텍스트(손실 없음)
+    var copyOut = bl.copyLine + '\n\n' + res.copyText;
     $('editTop').addEventListener('click', backToForm);
     $('againBtn').addEventListener('click', backToForm);
-    $('copyBtn').addEventListener('click', function () { copyText(res.copyText); });
+    $('copyBtn').addEventListener('click', function () { copyText(copyOut); });
   }
 
   /* ---------- 복사 / 토스트 ---------- */
@@ -2131,8 +2321,8 @@ var SAJU_DATA = {
 
   /* ---------- 공유하기 ---------- */
   var SHARE_URL = 'https://aa01038603060-hash.github.io/saju-2027/';
-  var SHARE_TITLE = '2027년 정미년 무료 사주풀이';
-  var SHARE_TEXT = '2027년 정미년 내 사주가 궁금하신가요? 생년월일시만 넣으면 무료로 바로 볼 수 있어요!';
+  var SHARE_TITLE = '송구영신 · 2027년 정미년 새해 무료 사주풀이';
+  var SHARE_TEXT = '한 해 동안 정말 수고 많으셨습니다. 새해 복 많이 받으세요! 2027년 정미년 무료 사주풀이도 가볍게 보고 가세요.';
   var SHARE_PROMO = SHARE_TEXT + '\n' + SHARE_URL;
   var shareBtn = $('shareBtn');
   var copyUrlBtn = $('copyUrlBtn');
@@ -2208,6 +2398,28 @@ var SAJU_DATA = {
     });
   }
 
+  /* ---------- 연말연시 덕담·문자 문구 복사 ---------- */
+  (function wireGreetCopy() {
+    var list = document.querySelectorAll('.greet-copy');
+    for (var i = 0; i < list.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.parentNode;
+          var t = item ? item.querySelector('.greet-text') : null;
+          var text = (t ? t.textContent.trim() : '') + '\n' + SHARE_URL;
+          copyShareText(text).then(function (ok) {
+            if (ok) {
+              toast('문구와 주소를 복사했어요! 카톡·문자에 붙여넣어 보세요.');
+              shareFeedback('문구와 주소를 복사했어요! 카톡·문자에 붙여넣어 보세요.', false, 3500);
+            } else {
+              toast('복사가 잘 안 됐어요. 화면에서 길게 눌러 복사해 주세요.');
+            }
+          });
+        });
+      })(list[i]);
+    }
+  })();
+
   /* ---------- 전환 ---------- */
   function backToForm() {
     resultEl.hidden = true;
@@ -2264,6 +2476,7 @@ var SAJU_DATA = {
     calRadios[i].addEventListener('change', function () { refreshAll(); });
   }
 
+  applySeasonGreeting();
   initForm();
 })();
 </script>
